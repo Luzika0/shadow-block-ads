@@ -1,6 +1,5 @@
 #!name=YouTube Enhance
 #!author=Panha
-#!desc=Original Maasea YouTube request and response flow with English captions
 
 [Script]
 youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/main/youtube.response.js,argument="{"captionLang":"en","blockUpload":true,"blockImmersive":true,"blockShorts":false,"debug":false}"
