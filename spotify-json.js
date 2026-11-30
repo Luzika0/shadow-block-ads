@@ -1,13 +1,15 @@
-// Spotify request URL compatibility rewrite for Shadowrocket.
-// This does not modify account entitlements or unlock paid features.
-const url = $request.url;
-
-if (url) {
-  const rewritten = url
-    .replace(/\.spotify\.com:443(?=\/|\?|$)/i, ".spotify.com")
-    .replace(/([?&]platform=)iphone(?=&|$)/i, "$1ipad");
-
-  $done({ url: rewritten });
-} else {
-  $done({});
+console.log(`spotify-json-2025.06.20`);
+let url = $request.url;
+// console.log(`原始url:${url}`);
+if (url.includes('com:443')) {
+    url = url.replace(/com:443/, 'com');
 }
+if (url.includes('platform=iphone')) {
+    url = url.replace(/platform=iphone/, 'platform=ipad');
+    // console.log(`替换platform:${url}`);
+} else {
+    console.log('无需处理');
+}
+$done({
+    url
+});
