@@ -15,8 +15,7 @@ SoundCloudGo+=type=http-response,pattern=https://api-mobile.soundcloud.com/confi
 (^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?)&ctier=L(&.+?),ctier,(.+) $1$2$3 302
 ^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad url reject
 
-[Map Local]
-^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad data-type=text data=""
+
 
 [MITM]
 hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com spclient.wg.spotify.com api-mobile.soundcloud.com 
