@@ -34,9 +34,10 @@ Only enable HTTPS inspection for hosts you understand and trust. Without MITM, t
 ### Features
 
 - Sets the script caption-language preference to English (`en`).
+- Retains the optional UMP playback handler for testing background playback; this does not guarantee screen-off playback or unlock YouTube Premium.
 - Applies the response handler to selected YouTube API endpoints.
 - Removes selected headers from YouTube `log_event` requests.
-- Leaves `googlevideo.com/initplayback` requests untouched; no external playback Worker redirect is used.
+- Includes optional `googlevideo.com/initplayback` UMP handling through the configured Maasea Worker when cached keys match. If keys are missing or mismatch, the script clears its cached key state and lets the original request continue.
 - Does not remove video formats, force audio-only playback, unlock YouTube Premium, or bypass subscriptions.
 - The script's `blockUpload` and `blockImmersive` arguments are enabled; Shorts blocking is disabled.
 
