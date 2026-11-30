@@ -4,6 +4,7 @@
 #!desc=YouTube, YouTube Music and Spotify ad filtering
 
 #!arguments=字幕翻译语言:off,屏蔽上传按钮:true,屏蔽选段按钮:true,屏蔽Shorts按钮:false,启用调试模式:false
+#!arguments-desc=Caption translation uses Google Translate language codes. Set off to disable translation. Boolean options accept true or false.
 
 [Rule]
 AND,((DOMAIN-SUFFIX,spotify.com),(PROTOCOL,QUIC)),REJECT
@@ -26,13 +27,13 @@ youtube.request.init = type=http-request,pattern=^https:\/\/[\w-]+\.googlevideo\
 youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/youtube.request.js
 
 # Spotify ad filtering
-Spotify gabo = type=http-request,pattern=^https:\/\/(?:[\w-]+-spclient\.spotify\.com|spclient\.wg\.spotify\.com)\/gabo-receiver-service(?:\?.*)?$,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/spot-gabo.js,timeout=10
+Spotify gabo = type=http-request,pattern=^https:\/\/(?:[\w-]+-spclient\.spotify\.com(:443)?|spclient\.wg\.spotify\.com)\/gabo-receiver-service,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/spot-gabo.js,timeout=10
 
-Spotify search ads = type=http-response,pattern=^https:\/\/(?:spclient\.wg\.spotify\.com|[\w-]+-spclient\.spotify\.com)\/browsita\/v\d+\/browse(?:\?.*)?$,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/spot-NoSearchAd.js,requires-body=true,binary-body-mode=true,timeout=10
+Spotify search ads = type=http-response,pattern=^https:\/\/(?:spclient\.wg\.spotify\.com|[\w-]+-spclient\.spotify\.com(:443)?)\/browsita\/v.\/browse,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/spot-NoSearchAd.js,requires-body=true,binary-body-mode=true,timeout=10
 
-Spotify home ads = type=http-response,pattern=^https:\/\/(?:spclient\.wg\.spotify\.com|[\w-]+-spclient\.spotify\.com)\/casita\/v\d+\/home\/(?:.*)$,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/spot-NoHomeAd.js,requires-body=true,binary-body-mode=true,timeout=10
+Spotify home ads = type=http-response,pattern=^https:\/\/(?:spclient\.wg\.spotify\.com|[\w-]+-spclient\.spotify\.com(:443)?)\/casita\/v.\/home\/,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/spot-NoHomeAd.js,requires-body=true,binary-body-mode=true,timeout=10
 
-Spotify scroll ads = type=http-response,pattern=^https:\/\/(?:spclient\.wg\.spotify\.com|[\w-]+-spclient\.spotify\.com)\/scrollsita\/v\d+\/scroll\/spotify(?:\?.*)?$,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/spot-NoScrollAd.js,requires-body=true,binary-body-mode=true,timeout=10
+Spotify scroll ads = type=http-response,pattern=^https:\/\/(?:spclient\.wg\.spotify\.com|[\w-]+-spclient\.spotify\.com(:443)?)\/scrollsita\/v.\/scroll\/spotify,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/spot-NoScrollAd.js,requires-body=true,binary-body-mode=true,timeout=10
 
 [MITM]
 hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com, spclient.wg.spotify.com, *spclient.spotify.com
