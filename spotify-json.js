@@ -5,7 +5,7 @@ const url = $request.url;
 if (url) {
   const rewritten = url
     .replace(/\.spotify\.com:443(?=\/|\?|$)/i, ".spotify.com")
-    .replace(/([?&]platform=)iphone(?=(&|$)/i, "$1ipad");
+    .replace(/([?&]platform=)iphone(?=&|$)/i, "$1ipad");
 
   $done({ url: rewritten });
 } else {
