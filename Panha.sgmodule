@@ -10,4 +10,4 @@ youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googl
 
 
 [MITM]
-hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com, spclient.wg.spotify.com, *spclient.spotify.com
+hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com
