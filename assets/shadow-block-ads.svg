@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Shadow Block Ads</title>
+  <desc id="desc">A dark shield with a sound wave and a blocked-ad slash.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#18245c"/>
+      <stop offset="1" stop-color="#05091f"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#42d7ff"/>
+      <stop offset="1" stop-color="#8b7bff"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <path d="M128 28 207 58v59c0 54-32 91-79 112-47-21-79-58-79-112V58z" fill="#101a43" stroke="#6478d9" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M76 128h15l12-27 19 57 17-42 13 26h28" fill="none" stroke="url(#wave)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m78 178 100-100" stroke="#ff667d" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="178" cy="78" r="12" fill="#ff667d"/>
+</svg>
