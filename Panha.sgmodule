@@ -1,8 +1,6 @@
 #!name=Panha - YouTube & Spotify
 #!author=Panha
 
-[Header Rewrite]
-http-request ^https:\/\/(spclient\.wg\.spotify\.com|.*-spclient\.spotify\.com(:443)?)\/user-customization-service\/v1\/customize$ header-del if-none-match
 
 [Script]
 # YouTube
@@ -10,9 +8,6 @@ youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.c
 youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/main/youtube.request.js,argument="{\"captionLang\":\"en\"}"
 youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/main/youtube.request.js
 
-# Spotify request compatibility
-spotify-json = type=http-request,pattern=^https://(spclient.wg.spotify.com|.-spclient.spotify.com(:443)?)/(artistview/v1/artist|album-entity-view/v2/album)/,requires-body=0,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/spotify-json.js
-spotify-proto = type=http-response,pattern=^https://(spclient.wg.spotify.com|.-spclient.spotify.com(:443)?)/(bootstrap/v1/bootstrap|user-customization-service/v1/customize)$,requires-body=1,binary-body-mode=1,max-size=0,script-path=http://raw.githubusercontent.com/Luzika0/shadow-block-ads/refs/heads/main/spotify-proto.js,script-update-interval=0
 
 [MITM]
 hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com, spclient.wg.spotify.com, *spclient.spotify.com
