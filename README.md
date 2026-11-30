@@ -2,51 +2,45 @@
 
 Personal Shadowrocket modules for privacy-focused DNS filtering and selected app request/response modifications.
 
-## YouTube Performance
+## YouTube
 
-The YouTube module sets an English caption-language preference and applies the response handler to selected YouTube API endpoints. Normal playback requests are left untouched.
+The Panha module applies selected YouTube API response modifications, an English caption-language preference, and optional UMP playback-request handling.
 
 ### Install in Shadowrocket
 
-1. Copy this module URL:
-
+1. Add this module URL:
    `https://raw.githubusercontent.com/Luzika0/shadow-block-ads/main/Panha.sgmodule`
+2. Open **Shadowrocket → Modules**.
+3. Add or refresh the module and enable **Panha - YouTube**.
+4. Restart YouTube and test playback.
 
-2. Open **Shadowrocket** on your iPhone.
-3. Go to **Modules** and tap **+**.
-4. Paste the URL and tap **Download** or **Add**.
-5. Enable **Panha - YouTube**.
-6. Restart YouTube and test playback.
+### HTTPS inspection (MITM)
 
-If already installed, refresh/update the module to get the latest version.
+The response and request scripts require HTTPS inspection for the listed YouTube hosts.
 
-### Enable HTTPS inspection (MITM)
+1. In Shadowrocket, generate and install its CA certificate.
+2. In iOS **Settings → General → About → Certificate Trust Settings**, enable full trust for the Shadowrocket certificate.
+3. Enable HTTPS decryption/MITM in Shadowrocket.
+4. Confirm that `youtubei.googleapis.com` and `*.googlevideo.com` are included.
 
-The response script needs HTTPS inspection for `youtubei.googleapis.com`:
+Only inspect traffic for hosts you understand and trust.
 
-1. In Shadowrocket, open **Settings → Certificate** and generate/install its CA certificate (labels may vary by version).
-2. Follow iOS prompts to install the certificate profile.
-3. Open **iOS Settings → General → About → Certificate Trust Settings** and enable full trust for the Shadowrocket certificate.
-4. In Shadowrocket, enable HTTPS decryption/MITM and ensure `youtubei.googleapis.com` is included.
+### Configuration
 
-Only enable HTTPS inspection for hosts you understand and trust. Without MITM, the YouTube response script may not run.
-
-### Features
-
-- Sets the script caption-language preference to English (`en`).
-- Retains the optional UMP playback handler for testing background playback; this does not guarantee screen-off playback or unlock YouTube Premium.
-- Applies the response handler to selected YouTube API endpoints.
-- Removes selected headers from YouTube `log_event` requests.
-- Includes optional `googlevideo.com/initplayback` UMP handling through the configured Maasea Worker when cached keys match. If keys are missing or mismatch, the script clears its cached key state and lets the original request continue.
-- Does not remove video formats, force audio-only playback, unlock YouTube Premium, or bypass subscriptions.
-- The script's `blockUpload` and `blockImmersive` arguments are enabled; Shorts blocking is disabled.
+- Script arguments and comments are in English.
+- Caption language preference is set to English (`en`).
+- Upload and immersive-section buttons are filtered by the response script.
+- Shorts filtering is disabled.
+- The UMP `initplayback` handler is enabled. It relies on the request script's external Worker integration and does not guarantee screen-off playback.
+- The `log_event` handler removes selected request headers.
+- This module does not unlock YouTube Premium or guarantee access to subscription-only features.
 
 ### Troubleshooting
 
-- **YouTube does not load:** Temporarily disable the module and test again. If playback works, re-enable it and disable filtering rules one by one to find a conflict.
-- **Scripts do not run:** Check that the module is enabled, script URLs are reachable, the Shadowrocket CA is trusted, and HTTPS decryption covers `youtubei.googleapis.com`.
-- **Captions are not English:** `en` is a language preference, not a guarantee. Captions must be available for the video.
-- **Playback is slow:** A module cannot increase ISP/VPN bandwidth or guarantee a faster CDN route. Compare playback with the module disabled.
+- **Playback fails:** Disable the `youtube.request.init` rule first and retest. If playback recovers, the UMP handler or its external Worker may be incompatible.
+- **Scripts do not run:** Check the module is enabled, script URLs are reachable, the Shadowrocket CA is trusted, and MITM covers the required hosts.
+- **Captions are not English:** The script sets a preference; the video must provide English captions.
+- **Background playback stops:** This module cannot guarantee background playback. YouTube may enforce account-level Premium restrictions.
 
 ## Spotify Privacy
 
@@ -60,14 +54,13 @@ It filters selected third-party advertising and analytics domains. It does not u
 
 | File | Purpose |
 | --- | --- |
-| [Panha.sgmodule](https://github.com/Luzika0/shadow-block-ads/blob/main/Panha.sgmodule) | YouTube Performance module |
+| [Panha.sgmodule](https://github.com/Luzika0/shadow-block-ads/blob/main/Panha.sgmodule) | YouTube and YouTube Music module |
 | [youtube.request.js](https://github.com/Luzika0/shadow-block-ads/blob/main/youtube.request.js) | YouTube request handler |
 | [youtube.response.js](https://github.com/Luzika0/shadow-block-ads/blob/main/youtube.response.js) | YouTube response handler |
 | [Spotify.Privacy.sgmodule](https://github.com/Luzika0/shadow-block-ads/blob/main/Spotify.Privacy.sgmodule) | Spotify privacy filtering |
 
 ## Notes
 
-- Provided as-is. YouTube may change its API, and compatibility can vary by Shadowrocket/iOS version.
-- The YouTube scripts are based on upstream project scripts. Copying them here does not mean every external dependency is self-hosted.
-- Domain rules may affect other apps that contact the same third-party domains.
-- Review scripts and rules before enabling them. Disable the module if it causes app or playback issues.
+- Provided as-is. YouTube may change its API; compatibility varies by Shadowrocket and iOS version.
+- The YouTube scripts are based on upstream project scripts. External dependencies are not hosted by this repository.
+- Disable the module if it causes playback or app issues.
