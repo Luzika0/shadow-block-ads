@@ -1,14 +1,14 @@
-#!name=Youtube(Premuim) author(t.me/mengleangpanha)
-#!author= t.me/mengleangpanha
-#!desc= Youtube & Youtube Music
+#!name=YouTube Performance
+#!author=Panha
+#!desc=YouTube playback stability, English captions, and privacy filtering
 
 [Script]
 youtube.response = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config))(\?(.*))?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/main/youtube.response.js,argument="{\"captionLang\":\"en\"}"
-youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/main/youtube.request.js,argument="{"captionLang":"en"}"
+youtube.request.init = type=http-request,pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/main/youtube.request.js,argument="{\"captionLang\":\"en\"}"
 youtube.request.log_event = type=http-request,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/main/youtube.request.js
-youtube.audio.only = type=http-response,pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.*)?$,requires-body=1,max-size=-1,binary-body-mode=1,script-path=https://raw.githubusercontent.com/Luzika0/shadow-block-ads/main/youtube.audio.only.js
+
 [Rule]
-# Third-party advertising networks
+# Third-party advertising and analytics domains
 DOMAIN-SUFFIX,doubleclick.net,REJECT
 DOMAIN-SUFFIX,googlesyndication.com,REJECT
 DOMAIN-SUFFIX,googleadservices.com,REJECT
@@ -26,8 +26,6 @@ DOMAIN-SUFFIX,branch.io,REJECT
 
 [General]
 dns-server = quic://dns.adguard-dns.com,tls://dns.google,tls://1dot1dot1dot1.cloudflare-dns.com,tls://dns.quad9.net
-
-
 
 [MITM]
 hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com
