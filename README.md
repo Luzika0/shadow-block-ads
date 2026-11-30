@@ -4,7 +4,7 @@ Personal Shadowrocket modules for privacy-focused DNS filtering and selected app
 
 ## YouTube Performance
 
-The YouTube module is configured for English captions and keeps normal video playback formats intact.
+The YouTube module sets an English caption-language preference and applies the response handler to selected YouTube API endpoints. Normal playback requests are left untouched.
 
 ### Install in Shadowrocket
 
@@ -15,36 +15,35 @@ The YouTube module is configured for English captions and keeps normal video pla
 2. Open **Shadowrocket** on your iPhone.
 3. Go to **Modules** and tap **+**.
 4. Paste the URL and tap **Download** or **Add**.
-5. Enable **YouTube Performance**.
+5. Enable **Panha - YouTube**.
 6. Restart YouTube and test playback.
 
 If already installed, refresh/update the module to get the latest version.
 
 ### Enable HTTPS inspection (MITM)
 
-The YouTube scripts inspect HTTPS requests/responses for the YouTube hosts listed in the module. To run them:
+The response script needs HTTPS inspection for `youtubei.googleapis.com`:
 
 1. In Shadowrocket, open **Settings → Certificate** and generate/install its CA certificate (labels may vary by version).
 2. Follow iOS prompts to install the certificate profile.
 3. Open **iOS Settings → General → About → Certificate Trust Settings** and enable full trust for the Shadowrocket certificate.
-4. In Shadowrocket, enable HTTPS decryption/MITM and ensure these module hostnames are included:
-   - `*.googlevideo.com`
-   - `youtubei.googleapis.com`
+4. In Shadowrocket, enable HTTPS decryption/MITM and ensure `youtubei.googleapis.com` is included.
 
-Only enable HTTPS inspection for hosts you understand and trust. Without MITM, the YouTube scripts may not run.
+Only enable HTTPS inspection for hosts you understand and trust. Without MITM, the YouTube response script may not run.
 
 ### Features
 
 - Sets the script caption-language preference to English (`en`).
-- Uses the upstream YouTube request and response handlers.
-- Applies selected third-party advertising and analytics domain rules.
-- Does not remove video formats or force audio-only playback.
-- Does not unlock YouTube Premium or bypass subscriptions.
+- Applies the response handler to selected YouTube API endpoints.
+- Removes selected headers from YouTube `log_event` requests.
+- Leaves `googlevideo.com/initplayback` requests untouched; no external playback Worker redirect is used.
+- Does not remove video formats, force audio-only playback, unlock YouTube Premium, or bypass subscriptions.
+- The script's `blockUpload` and `blockImmersive` arguments are enabled; Shorts blocking is disabled.
 
 ### Troubleshooting
 
 - **YouTube does not load:** Temporarily disable the module and test again. If playback works, re-enable it and disable filtering rules one by one to find a conflict.
-- **Scripts do not run:** Check that the module is enabled, script URLs are reachable, the Shadowrocket CA is trusted, and HTTPS decryption covers the listed hosts.
+- **Scripts do not run:** Check that the module is enabled, script URLs are reachable, the Shadowrocket CA is trusted, and HTTPS decryption covers `youtubei.googleapis.com`.
 - **Captions are not English:** `en` is a language preference, not a guarantee. Captions must be available for the video.
 - **Playback is slow:** A module cannot increase ISP/VPN bandwidth or guarantee a faster CDN route. Compare playback with the module disabled.
 
